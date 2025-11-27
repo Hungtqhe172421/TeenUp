@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "TeenUp API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Parent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('parentId', jsonData._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Test Parent\", \"phone\": \"0999888777\", \"email\": \"test@email.com\"}"
+        },
+        "url": "{{baseUrl}}/parents"
+      }
+    },
+    {
+      "name": "2. Get Parent by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/parents/{{parentId}}"
+      }
+    },
+    {
+      "name": "3. Create Student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('studentId', jsonData._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Test Student\", \"dob\": \"2015-06-15\", \"gender\": \"male\", \"current_grade\": 4, \"parent_id\": \"{{parentId}}\"}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "4. Get Student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "5. Create Class",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('classId', jsonData._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Test Class\", \"subject\": \"Math\", \"day_of_week\": \"monday\", \"time_slot\": \"14:00-16:00\", \"teacher_name\": \"Teacher\", \"max_students\": 15}"
+        },
+        "url": "{{baseUrl}}/classes"
+      }
+    },
+    {
+      "name": "6. Get All Classes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/classes"
+      }
+    },
+    {
+      "name": "7. Register Student to Class",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"student_id\": \"{{studentId}}\"}"
+        },
+        "url": "{{baseUrl}}/classes/{{classId}}/register"
+      }
+    },
+    {
+      "name": "8. Create Subscription",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('subscriptionId', jsonData._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"student_id\": \"{{studentId}}\", \"package_name\": \"Test Package\", \"start_date\": \"2024-01-01\", \"end_date\": \"2024-03-31\", \"total_sessions\": 24}"
+        },
+        "url": "{{baseUrl}}/subscriptions"
+      }
+    },
+    {
+      "name": "9. Get Subscription",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/subscriptions/{{subscriptionId}}"
+      }
+    },
+    {
+      "name": "10. Use Session",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/subscriptions/{{subscriptionId}}/use"
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health"
+      }
+    }
+  ]
+}
